@@ -1,20 +1,6 @@
-
 # .aliases
 #
 # @author Robert MacCracken
-#
-
-# Aliases for darshini (eza-equivalent in Cyrius; first-party AGNOS).
-# darshini default: shows hidden, icons on TTY, multi-column on TTY,
-# pipe → plain single-column. `-a`-equivalent semantics already
-# implicit, so no flag needed for hidden inclusion.
-# Full eza retirement at v1.1.1 (multi-path argv).
-alias ll='darshini -l --git'
-alias l='darshini'
-alias lfiles='darshini -F'
-alias llfiles='darshini -lF --git'
-alias ldir='darshini -d */'
-alias lldir='darshini -ld */'
 
 alias grep="grep --color=auto"
 alias hostname="echo $HOST"
@@ -34,5 +20,18 @@ fi
 if type brew &>/dev/null
 then
   alias brew-cup="brew update && brew upgrade && brew cleanup"
+  alias ll='eza -l --git'
+  alias l='eza'
+  alias lfiles='eza -F'
+  alias llfiles='eza -lF --git'
+  alias ldir='eza -d */'
+  alias lldir='eza -ld */'
+else
+  alias ll='darshini -l --git'
+  alias l='darshini'
+  alias lfiles='darshini -F'
+  alias llfiles='darshini -lF --git'
+  alias ldir='darshini -d */'
+  alias lldir='darshini -ld */'
 fi
 #alias gorepo="cd $HOME/Repos/go_projects/src/github.com/MacCracken"
